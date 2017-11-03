@@ -44,3 +44,23 @@ https://phpce-gz65nia-mxk4rjvb4la6e.eu.platform.sh/
 
 ### `⇒ git checkout step-1` - basic test (without Page Object)
 ### `⇒ git checkout step-1-fixed` - previous test refactored to use Page Objects
+
+## Finding elements
+### Steward simplified syntax  (syntax sugar)
+
+```php
+$element = $this->findByCss('.foo');
+$element = $this->findByXpath('//table/tr/td[2]//a');
+$elements = $this->findMultipleByCss('.foo');
+```
+
+### Other methods
+`findByClass`, `findById`, `findByName`, `findByLinkText`, `findByPartialLinkText`, `findByTag`
+
+### Traditional php-webdriver way
+```php
+$element = $this->wd->findElement(WebDriverBy::cssSelector('.foo'));
+```
+
+## Extending Page Objects
+### `⇒ git checkout step-2` - using multiple Page Objects etc.
