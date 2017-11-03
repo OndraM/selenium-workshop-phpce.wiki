@@ -40,6 +40,3 @@ https://phpce-gz65nia-mxk4rjvb4la6e.eu.platform.sh/
 1. Open product detail page
 2. Check product header is as expected
 3. Check product price is as expected
-
-### `⇒ git checkout step-1` - basic test (without Page Object)
-### `⇒ git checkout step-1-fixed` - previous test refactored to use Page Objects
