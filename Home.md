@@ -82,4 +82,89 @@ https://phpce-gz65nia-mxk4rjvb4la6e.eu.platform.sh/
 6. __Cart listing is opened__ (hint: `addToCart()` method returns `CartPage`)
 7. __Cart contain two products__ - A and B (hint: finish `getNamesOfProductsInCart()` method of `CartPage`) 
 
+## Run only one test
+vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php
+
+## Run only one test method of one testcase class:
+vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php --filter shouldAddMultipleProductsToCart 
+
 ### `⇒ git checkout step-3-fixed`
+
+## Forms
+```php
+$element = $this->findByName('name');
+$element->sendKeys('Some text')
+$element->clear()
+$element->submit()
+
+// <select> elements
+$element = $this->findByName('country');
+$select = new WebDriverSelect($element);
+$select->selectByVisibleText('Poland');
+$select->selectByValue('pl');
+$select->selectByIndex(13);
+```
+## Explicit wait
+```php
+$this->waitForCss('.#modal p');
+// or
+$this->wd->wait()->until(
+   WebDriverExpectedCondition::presenceOfElementLocated(
+       WebDriverBy::cssSelector('#modal p')
+   )
+);
+
+$this->waitForTitle('Search results');
+// or
+$this->wd->wait()->until(
+   WebDriverExpectedCondition::titleIs('Search results')
+);
+```
+
+### Advanced WebDriverExpectedConditions
+```php
+$this->wd->wait()->until(
+    WebDriverExpectedCondition::titleIs('text')
+);
+```
+- titleContains('text'); titleMatches('/.../')
+- presenceOfElementLocated($by)
+- visibilityOfElementLocated($by)
+- elementTextContains($by, 'text'); elementTextIs($by, 'text')
+- alertIsPresent()
+- urlContains('?login=success'); urlMatches('/.../'); 
+- numberOfWindowsToBe(2)
+- not()
+- custom callback
+
+- https://github.com/facebook/php-webdriver/wiki/HowTo-Wait
+
+## File upload
+
+https://simple-u6rzw4q-mxk4rjvb4la6e.eu.platform.sh/upload-simple.html
+
+```php
+$input = $this->findByName('upload');
+$input->setFileDetector(new LocalFileDetector())
+   ->sendKeys('/path/to/image.jpg');
+```
+
+## JavaScript execution
+
+https://simple-u6rzw4q-mxk4rjvb4la6e.eu.platform.sh/hidden.html 
+
+### Execute synchronous script (don't block test execution)
+```php
+$this->wd->executeScript('
+document.body.style.backgroundColor = "red";
+');
+```
+
+### Execute asynchronous script (wait for callback)
+```php
+$this->driver->executeAsyncScript('
+var callback = arguments[arguments.length - 1];
+
+callback();
+');
+```
