@@ -64,3 +64,22 @@ $element = $this->wd->findElement(WebDriverBy::cssSelector('.foo'));
 
 ## Extending Page Objects
 ### `⇒ git checkout step-2` - using multiple Page Objects etc.
+
+## Extending Page Objects II.
+
+`git checkout -f step-3`
+
+https://phpce-gz65nia-mxk4rjvb4la6e.eu.platform.sh/ 
+
+**Test scenario:**
+"Multiple products could be added to a cart"
+
+1. Open product A detail page
+2. Add product A to cart
+3. Cart listing is opened
+4. __Open product B detail page__ (hint: just add slug)
+5. __Add product B to cart__
+6. __Cart listing is opened__ (hint: `addToCart()` method returns `CartPage`)
+7. __Cart contain two products__ - A and B (hint: finish `getNamesOfProductsInCart()` method of `CartPage`) 
+
+### `⇒ git checkout step-3-fixed`
