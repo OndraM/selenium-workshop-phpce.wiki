@@ -1,3 +1,6 @@
+## Slides
+Slides for the workshop are available [here](https://www.slideshare.net/ondram/workshop-functional-testing-made-easy-with-phpunit-selenium-phpce-poland-november-2017-81619016).
+
 ## Setting up local development environment
 
 ```sh
